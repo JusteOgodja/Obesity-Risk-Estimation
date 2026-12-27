@@ -14,7 +14,9 @@ def prediction(request):
         {"key": key, "title": title, "values": [(FIELDS[field], value) for field, value in profile.items()]}
         for key, (title, profile) in PROFILES.items()
     ]
-    return render(request, "prediction.html", {"cards": cards, "tracks": TRACKS})
+    response = render(request, "prediction.html", {"cards": cards, "tracks": TRACKS})
+    response["Cache-Control"] = "no-store"
+    return response
 
 @require_http_methods(["GET", "POST"])
 def result(request):
