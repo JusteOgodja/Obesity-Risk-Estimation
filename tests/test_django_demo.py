@@ -56,6 +56,34 @@ class DjangoDemoTests(SimpleTestCase):
             self.assertEqual(self.client.post("/result/", data).status_code, 400)
         self.assertEqual(Client(enforce_csrf_checks=True).post("/result/", valid).status_code, 403)
 
+    @override_settings(
+        ALLOWED_HOSTS=["deployment.vercel.app", "obesity-risk-estimation.vercel.app"],
+        CSRF_TRUSTED_ORIGINS=["https://obesity-risk-estimation.vercel.app"],
+        SECURE_PROXY_SSL_HEADER=("HTTP_X_FORWARDED_PROTO", "https"),
+        CSRF_COOKIE_SECURE=True,
+    )
+    def test_hosted_https_csrf_and_referrer_policy(self):
+        # Vercel may forward the internal host while the browser uses the alias.
+        host = "deployment.vercel.app"
+        origin = "https://obesity-risk-estimation.vercel.app"
+        headers = {"HTTP_HOST": host, "HTTP_X_FORWARDED_PROTO": "https"}
+        form = self.client.get("/prediction/", **headers)
+        self.assertEqual(form.status_code, 200)
+        self.assertEqual(form["Referrer-Policy"], "same-origin")
+        self.assertEqual(form["Cache-Control"], "no-store")
+        self.assertTrue(form.cookies["csrftoken"]["secure"])
+        csrf = form.cookies["csrftoken"].value
+        data = {"profile": "case-a", "track": "all", "csrfmiddlewaretoken": csrf}
+        for browser_headers in ({"HTTP_ORIGIN": origin}, {"HTTP_REFERER": origin + "/prediction/"}):
+            response = self.client.post("/result/", data, **headers, **browser_headers)
+            self.assertEqual(response.status_code, 200)
+        for origin_value in ("https://untrusted.example", "null"):
+            response = self.client.post("/result/", data, **headers, HTTP_ORIGIN=origin_value)
+            self.assertEqual(response.status_code, 403)
+        self.assertEqual(self.client.post("/result/", data, **headers).status_code, 403)
+        self.assertEqual(self.client.post("/result/", {**data, "csrfmiddlewaretoken": "invalid"},
+                                          **headers, HTTP_ORIGIN=origin).status_code, 403)
+
     def test_artifact_provenance(self):
         data = models()
         self.assertEqual(data["train_records"], 1669)

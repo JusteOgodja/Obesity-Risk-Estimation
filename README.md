@@ -5,7 +5,7 @@
 An independent continuation of a collaborative Coding Week project. My original contributions included data preparation, exploratory notebooks, model experiments, figures and documentation. This edition reimplements the experimental pipeline and creates a dashboard from the public source dataset to make the evidence reproducible and its limitations explicit.
 
 
-[Open the interactive research dashboard](https://justeogodja.github.io/Obesity-Risk-Estimation/)
+[Open the Django inference experiment](https://obesity-risk-estimation.vercel.app/) | [Open the interactive research dashboard](https://justeogodja.github.io/Obesity-Risk-Estimation/)
 
 ![Research dashboard](docs/dashboard.webp)
 
