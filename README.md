@@ -31,7 +31,7 @@ Python 3.11–3.13. No API keys, accounts, GPU or cloud services.
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install .
+python -m pip install . -r django_app/requirements.txt
 python -m obesity_lab.benchmark
 python -m unittest discover -s tests -v
 python -m http.server 8000 --bind 127.0.0.1 --directory web
