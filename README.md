@@ -5,6 +5,8 @@
 An independent continuation of a collaborative Coding Week project. My original contributions included data preparation, exploratory notebooks, model experiments, figures and documentation. This edition reimplements the experimental pipeline and creates a dashboard from the public source dataset to make the evidence reproducible and its limitations explicit.
 
 
+![Research dashboard](docs/dashboard.webp)
+
 ## Results
 
 The task is **classification of existing dataset labels**, not prediction of future disease or clinical diagnosis. The dataset contains 2,111 observations and seven target classes. After removing 24 exact duplicates, the grouped holdout contains 418 records; 1,669 are used for training and four-fold model selection.
