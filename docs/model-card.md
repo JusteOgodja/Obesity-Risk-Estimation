@@ -1,6 +1,6 @@
 # Model card
 
-**Intended use:** offline reproducibility and comparison of multiclass classifiers for the UCI dataset 544, undergraduate applied ML portfolio. **Not intended:** diagnosing people, giving medical advice, screening patients, future risk prediction, insurance or employment decisions.
+**Intended use:** offline reproducibility, comparison and evaluation of multiclass classifiers for UCI dataset 544 in an educational research context. **Not intended:** diagnosing people, giving medical advice, screening patients, future risk prediction, insurance or employment decisions.
 
 **Inputs:** numeric and categorical fields in UCI dataset. **Outputs:** seven dataset labels and aggregate evaluation metrics; interactive frontend is a benchmark explorer, not a patient assessment interface.
 
