@@ -1,6 +1,6 @@
 # Obesity Risk Estimation
 
-**Leakage-aware classification benchmark · Python, scikit-learn, interactive research dashboard**
+**Leakage-aware classification benchmark · Python, scikit-learn, interactive research dashboard and Django inference demo**
 
 An independent continuation of a collaborative Coding Week project. My original contributions included data preparation, exploratory notebooks, model experiments, figures and documentation. This edition reimplements the experimental pipeline and creates a dashboard from the public source dataset to make the evidence reproducible and its limitations explicit.
 
@@ -37,14 +37,20 @@ python -m unittest discover -s tests -v
 python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Open <http://127.0.0.1:8000>. The report is generated locally and checked into the repository to allow review without rerunning training. The frontend does not collect personal data, offer individual predictions or transmit requests to a service.
+Open <http://127.0.0.1:8000>. The report is generated locally and checked into the repository to allow review without rerunning training. The dashboard does not collect personal data, offer individual predictions or transmit requests to a service. A separate Django experiment runs two real fitted classifiers on predefined fictional profiles only. It returns class-score comparisons, not personal diagnoses.
 
+
+## Django inference experiment
+
+The independently written [Django app](django_app/README.md) restores the original experiment flow: overview, choose a fictional scenario, run a classifier, inspect the seven normalized class scores, compare the feature-set variant, and review methods and limitations. It contains no original team code, trained artifacts, interface assets or personal records. Only the independently selected models are fitted on the benchmark training set and exported to portable numeric trees; Python inference is evaluated against scikit-learn across all 418 holdout records and three predefined scenarios. See `tools/export_demo_models.py` for the parity test. The online runtime does not need a training package or ML API. No health diagnosis or personalised prediction is supported.
 ## Architecture
 
 ```text
 data/                  Official UCI CSV and attribution
 src/obesity_lab/        Schema checks, grouped splits, sklearn pipelines, evaluation
-tests/                 Dataset integrity, leakage guards and report consistency
+tests/                 Dataset integrity, leakage guards, report and Django checks
+django_app/            Stateless Django experiment and portable inference
+tools/                 Model export and held-out inference parity verification
 web/                   Accessible interactive dashboard and benchmark JSON
 docs/                  Experiment audit and limitations
 .github/workflows/      Isolated CI reproduction and tests

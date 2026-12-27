@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Experiment{% endblock %}
+{% block content %}
+<section class="page-head"><p class="kicker"><span class="dot"></span> Step 1 of 2</p><h1>Choose a fictional scenario.</h1><p class="lead">Explore the behavior of two fitted classifiers with predefined inputs. These are invented cases, not records of study participants.</p></section>
+<form method="post" action="{% url 'result' %}">
+{% csrf_token %}
+<fieldset class="fieldset"><legend>Scenario</legend><div class="cases">
+{% for card in cards %}
+<label class="case">
+<input type="radio" name="profile" value="{{ card.key }}" {% if forloop.first %}checked{% endif %}>
+<strong>{{ card.title }}</strong><small>Fictional feature vector</small>
+<dl>{% for field, value in card.values %}<div><dt>{{ field }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>
+</label>{% endfor %}
+</div></fieldset>
+<fieldset class="fieldset model-choice"><legend>Primary model</legend>{% for key, title in tracks.items %}<label><input type="radio" name="track" value="{{ key }}" {% if forloop.first %}checked{% endif %}> {{ title }}</label>{% endfor %}</fieldset>
+<div class="submit-row"><button class="button" type="submit">Run classification</button><p class="muted">Both model outputs will be shown for comparison. No information is stored.</p></div>
+</form>
+{% endblock %}
