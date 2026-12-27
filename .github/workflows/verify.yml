@@ -1,0 +1,23 @@
+name: Verify benchmark
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - run: python -m obesity_lab.benchmark --output /tmp/recomputed.json
+      - run: python -m unittest discover -s tests -v
+      - run: python -c 'import json, math; a=json.load(open("web/results.json")); b=json.load(open("/tmp/recomputed.json")); assert a["split"]==b["split"]; assert a["dataset"]==b["dataset"]; assert all(math.isclose(x["macro_f1"],y["macro_f1"],abs_tol=0.03) for k in a["tracks"] for x,y in zip(a["tracks"][k]["models"],b["tracks"][k]["models"]))'
+      - run: node --check web/app.js
