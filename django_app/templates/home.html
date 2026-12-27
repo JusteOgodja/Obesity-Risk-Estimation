@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="kicker"><span class="dot"></span> Interactive inference experiment</p>
+    <h1>What drives the model?</h1>
+    <p class="lead">Examine how a trained machine-learning classifier separates seven existing dataset labels, and see how its outputs change when height and weight are removed.</p>
+    <a class="button" href="{% url 'prediction' %}">Explore fictional scenarios</a>
+    <p class="muted">No personal data requested. Real model execution on fixed, invented inputs.</p>
+  </div>
+  <div class="evidence-board">
+    <p class="kicker">Held-out evidence</p>
+    <h2>97.79<span>%</span></h2>
+    <p>Macro F1 using all 16 source features</p>
+    <div class="compare-bar"><span style="width:97.79%"></span></div>
+    <h2 class="subscore">81.14<span>%</span></h2>
+    <p>Macro F1 without height or weight</p>
+    <div class="compare-bar secondary"><span style="width:81.14%"></span></div>
+    <small>418 holdout records, selected by train-only cross-validation. Not clinical accuracy.</small>
+  </div>
+</section>
+<section class="research-notice"><strong>Research boundary</strong><p>The source dataset is partly synthetic; measured height and weight strongly relate to the original labels. Outputs classify dataset patterns, not future health outcomes or an individual's medical condition.</p></section>
+<section class="flow"><article><span>01</span><h2>Choose a case</h2><p>Three fictional scenarios with documented source features.</p></article><article><span>02</span><h2>Run the model</h2><p>Independently trained gradient boosting, exported for lightweight inference.</p></article><article><span>03</span><h2>Compare outputs</h2><p>Read the complete class distribution with and without body measurements.</p></article></section>
+{% endblock %}

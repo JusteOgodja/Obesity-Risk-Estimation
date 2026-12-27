@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<section class="page-head"><p class="kicker"><span class="dot"></span> Step 2 of 2 · {{ title }}</p><h1>Model output, not a diagnosis.</h1><p class="lead">The selected feature vector was scored by both independently fitted classifiers.</p></section>
+<section class="result-summary"><article><p class="kicker">{{ track }}</p><h2>{{ top }}</h2><p class="score">{{ score }}%</p><p>Highest model score for the selected dataset label.</p></article><article><p class="kicker">{{ other_track }}</p><h2>{{ alternate_top }}</h2><p>{% if same_label %}The top label is unchanged.{% else %}The top label has changed when the feature set changes.{% endif %}</p><p>Model scores are normalized but not clinically calibrated probabilities.</p></article></section>
+<section class="probability-panel"><h2>Class-score comparison</h2><div class="legend"><span><i></i>Selected model</span><span><i class="alternate"></i>Alternative feature set</span></div>
+<div class="probability-rows">{% for row in comparison %}<div class="probability-row"><strong>{{ row.label }}</strong><div><div class="probbar"><span style="width:{{ row.primary }}%"></span></div><small>{{ row.primary }}%</small><div class="probbar alternate"><span style="width:{{ row.other }}%"></span></div><small>{{ row.other }}%</small></div></div>{% endfor %}</div></section>
+<section class="research-notice"><strong>Interpretation</strong><p>These two models were fitted on the same training split, but one lacks height and weight. Differences illustrate sensitivity to the feature set; they are not causal explanations or a personal health recommendation.</p></section>
+<details class="input-details"><summary>View original fictional feature vector</summary><dl>{% for field, value in inputs %}<div><dt>{{ field }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl></details>
+<div class="submit-row"><a class="button" href="{% url 'prediction' %}">Run another scenario</a><a href="https://justeogodja.github.io/Obesity-Risk-Estimation/">Explore benchmark evidence</a></div>
+{% endblock %}

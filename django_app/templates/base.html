@@ -1,0 +1,21 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A reproducible educational machine learning research demo.">
+  <title>{% block title %}Obesity Risk Estimation{% endblock %} | Research lab</title>
+  <link rel="stylesheet" href="{% static 'site.css' %}">
+</head>
+<body>
+<header class="topbar">
+  <div class="shell navigation">
+    <a href="{% url 'home' %}" class="brand"><span class="symbol" aria-hidden="true">O<span>R</span></span><span>Obesity research lab<small>Independent experimental edition</small></span></a>
+    <nav aria-label="Primary navigation">
+      <a href="{% url 'home' %}">Overview</a><a href="{% url 'prediction' %}">Experiment</a>
+      <a href="https://justeogodja.github.io/Obesity-Risk-Estimation/">Benchmark</a><a href="{% url 'about' %}">About</a>
+    </nav>
+  </div>
+</header>
+<main class="shell">{% block content %}{% endblock %}</main>
+<footer class="shell footer"><div><strong>Obesity Risk Estimation</strong><p>Educational dataset classification. Not a medical device or clinical diagnosis.</p></div><a href="https://github.com/JusteOgodja/Obesity-Risk-Estimation">Source and reproducibility</a></footer>
+</body></html>
